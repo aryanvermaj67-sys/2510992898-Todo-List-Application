@@ -2,12 +2,28 @@ const input = document.getElementById("ref");
 const ad = document.getElementById("add");
 const ul = document.getElementById("ul");
 
-let todo = [];
+let todo = loadTodos();
 
-const savedTodos = localStorage.getItem("todos");
+function loadTodos() {
+    const savedTodos = localStorage.getItem("todos");
 
-if (savedTodos) {
-    todo = JSON.parse(savedTodos);
+    if (!savedTodos) {
+        return [];
+    }
+
+    try {
+        const parsedTodos = JSON.parse(savedTodos);
+
+        if (Array.isArray(parsedTodos)) {
+            return parsedTodos.filter(function (item) {
+                return typeof item === "string";
+            });
+        }
+    } catch (error) {
+        console.error("Failed to load saved todos:", error);
+    }
+
+    return [];
 }
 
 renderTodo();
